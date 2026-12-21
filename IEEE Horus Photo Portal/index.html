@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صور تكريم | IEEE Horus Student Branch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ieee-blue: #00629b;
+      --ieee-dark: #003e6b;
+      --ieee-light: #e6f2f9;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #162436;
+      --muted: #5a6c82;
+      --border: #dce5f0;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #e1effa 0%, var(--bg) 55%, #eef3f9 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .header img.logo {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 4px 14px rgba(0, 98, 155, 0.14);
+    }
+
+    .header-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ieee-dark);
+      line-height: 1.25;
+    }
+
+    .header-text p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(0, 62, 107, 0.08);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ieee-blue);
+      margin-bottom: 6px;
+    }
+
+    .card-subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.98rem;
+      color: var(--text);
+      background: #fbfdff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      border-color: var(--ieee-blue);
+      box-shadow: 0 0 0 4px rgba(0, 98, 155, 0.12);
+      background: #fff;
+    }
+
+    input[dir="ltr"] {
+      text-align: left;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--ieee-blue), var(--ieee-dark));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      box-shadow: 0 8px 20px rgba(0, 98, 155, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .alert {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      display: none;
+      line-height: 1.65;
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    .alert.success {
+      display: block;
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .alert.error {
+      display: block;
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .drive-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #10b981;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .drive-btn:hover {
+      background: #059669;
+    }
+
+    .steps-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ieee-dark);
+      margin-bottom: 14px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--ieee-light);
+      color: var(--ieee-blue);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img
+        src="ieee-logo.png"
+        alt="IEEE Horus Student Branch"
+        class="logo"
+        onerror="this.style.display='none'"
+      />
+      <div class="header-text">
+        <h1>IEEE Horus Student Branch</h1>
+        <p>بوابة صور تكريم الأعضاء</p>
+      </div>
+    </header>
+
+    <main class="card">
+      <h2 class="card-title">الحصول على صور التكريم</h2>
+      <p class="card-subtitle">
+        أدخل الرقم الجامعي الخاص بك وبريدك الإلكتروني على Gmail للحصول على صلاحية مشاهدة مجلد صور التكريم.
+      </p>
+
+      <form id="accessForm" novalidate>
+        <div class="form-group">
+          <label for="universityId">الرقم الجامعي (University ID)</label>
+          <input
+            type="text"
+            id="universityId"
+            name="universityId"
+            placeholder="مثال: 1221409"
+            dir="ltr"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="gmail">البريد الإلكتروني (Gmail)</label>
+          <input
+            type="email"
+            id="gmail"
+            name="gmail"
+            placeholder="example@gmail.com"
+            dir="ltr"
+            required
+          />
+          <div class="hint">سيتم منح صلاحية المشاهدة (Viewer) لهذا الحساب فقط.</div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn">
+          <span class="spinner" id="spinner"></span>
+          <span id="btnText">التحقق والحصول على الرابط</span>
+        </button>
+      </form>
+
+      <div id="resultBox" class="alert" role="alert">
+        <div id="resultMessage"></div>
+        <a
+          id="driveLinkBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="drive-btn"
+          style="display: none;"
+        >
+          فتح مجلد صور التكريم
+        </a>
+      </div>
+    </main>
+
+    <section class="card">
+      <h3 class="steps-title">خطوات الحصول على الصور</h3>
+      <ul class="steps-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <span>أدخل رقمك الجامعي المسجل لدى فرع IEEE Horus Student Branch.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <span>أدخل حساب <strong>Gmail</strong> الشخصي الذي ترغب في فتح الصور من خلاله (يُسمح بإيميل واحد فقط لكل رقم جامعي).</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <span>اضغط على <strong>التحقق والحصول على الرابط</strong> ليتم تفعيل صلاحية المشاهدة لك تلقائياً.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">4</span>
+          <span>اضغط على زر فتح المجلد، وتأكد أنك مسجل الدخول بنفس حساب Gmail الذي أدخلته.</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      © IEEE Horus Student Branch
+    </footer>
+  </div>
+
+  <script>
+    const CONFIG = {
+      WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbwAYn2rQ6U0rG2qqK1lNUsY9OLXbjs5rWgeaD-cHSxPWeMEns3ntmPEj8LDediH_THQ/exec"
+    };
+
+    const form = document.getElementById("accessForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const spinner = document.getElementById("spinner");
+    const btnText = document.getElementById("btnText");
+    const resultBox = document.getElementById("resultBox");
+    const resultMessage = document.getElementById("resultMessage");
+    const driveLinkBtn = document.getElementById("driveLinkBtn");
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      spinner.style.display = isLoading ? "inline-block" : "none";
+      btnText.textContent = isLoading ? "جاري التحقق..." : "التحقق والحصول على الرابط";
+    }
+
+    function showResult(type, message, folderUrl = "") {
+      resultBox.className = "alert " + type;
+      resultMessage.textContent = message;
+
+      if (type === "success" && folderUrl) {
+        driveLinkBtn.href = folderUrl;
+        driveLinkBtn.style.display = "inline-flex";
+      } else {
+        driveLinkBtn.href = "#";
+        driveLinkBtn.style.display = "none";
+      }
+    }
+
+    async function verifyMember(universityId, gmail) {
+      const response = await fetch(CONFIG.WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          id: universityId,
+          email: gmail
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error("تعذر الاتصال بالخادم، يرجى المحاولة لاحقاً.");
+      }
+
+      return await response.json();
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const universityId = document.getElementById("universityId").value.trim();
+      const gmail = document.getElementById("gmail").value.trim().toLowerCase();
+
+      if (!universityId) {
+        showResult("error", "يرجى إدخال الرقم الجامعي.");
+        return;
+      }
+
+      if (!gmail || !/^[^\s@]+@gmail\.com$/i.test(gmail)) {
+        showResult("error", "يرجى إدخال بريد إلكتروني صحيح ينتهي بـ @gmail.com.");
+        return;
+      }
+
+      setLoading(true);
+      resultBox.className = "alert";
+      driveLinkBtn.style.display = "none";
+
+      try {
+        const data = await verifyMember(universityId, gmail);
+
+        if (data.status === "success") {
+          showResult("success", data.message, data.folderUrl);
+        } else {
+          showResult("error", data.message || "عذراً، حدث خطأ أثناء التحقق.");
+        }
+      } catch (err) {
+        showResult("error", "حدث خطأ في الاتصال بالخادم. يرجى المحاولة مرة أخرى.");
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>
